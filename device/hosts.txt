@@ -1,5 +1,19 @@
 # Hostnames to steer at the proxy. One per line; comments and blank lines are ignored.
-# These are the two telemetry endpoints used in the recorded run. Add any other
-# hostname you see the TV contacting in your own DNS query log or proxy log.
+# Every host below produced a plaintext HTTP request in the recorded S95C and Frame
+# captures. This includes Samsung telemetry and OSB, ad-tech, and third-party
+# endpoints; it is not limited to the telemetry upload lane.
 lcprd1.samsungcloudsolution.net
 fc.samsungcloud.tv
+eu-auth2.samsungosp.com
+osb-tnc-v2-appsacc.samsungqbe.com
+scs.samsungqbe.com
+osb-v2.samsungqbe.com
+osb-ussvc-v2.samsungqbe.com
+osb-apps-v2.samsungqbe.com
+cdn.samsungcloudsolution.com
+eula.samsungiotcloud.com
+tvx.adgrx.com
+catalyst.adgrx.com
+tvp-ads-log.samsungads.com
+atve.tv.apple.com
+server.events.data.microsoft.com

@@ -41,7 +41,7 @@ TV --(bind-mounted /etc/hosts)--> analysis host :443
                                   '-- or relay to real upstream
 ```
 
-This works for the telemetry upload channel. It is not a global break of the TV's TLS: other applications and other channels may use a different trust store or pin certificates. Reading those is not claimed here.
+This works for the hosts listed in `device/hosts.txt`. It is not a global break of the TV's TLS: other applications and other channels may use a different trust store or pin certificates, and some fail with a certificate error when steered.
 
 ## What you need
 
@@ -115,14 +115,27 @@ sh /tmp/steer-hosts.sh 192.0.2.10 /tmp/hosts.txt
 
 The script reads the host list from the path passed as its second argument; if you omit that argument, it looks for `hosts.txt` beside the script, so copying both files into the same directory also works. The script writes `/opt/etc/tv_hosts`, bind-mounts it over `/etc/hosts`, and checks each name with `getent hosts`. `/etc/hosts` itself is read-only on this build; the bind-mount is what changes resolution.
 
-The default `hosts.txt` contains the two telemetry hostnames used in the recorded run:
+The default `hosts.txt` is the observed-intercept list: every host that produced a plaintext HTTP request in our S95C and Frame captures. It includes Samsung telemetry and OSB, ad-tech, and third-party endpoints; it is not limited to the telemetry upload lane:
 
 ```text
 lcprd1.samsungcloudsolution.net
 fc.samsungcloud.tv
+eu-auth2.samsungosp.com
+osb-tnc-v2-appsacc.samsungqbe.com
+scs.samsungqbe.com
+osb-v2.samsungqbe.com
+osb-ussvc-v2.samsungqbe.com
+osb-apps-v2.samsungqbe.com
+cdn.samsungcloudsolution.com
+eula.samsungiotcloud.com
+tvx.adgrx.com
+catalyst.adgrx.com
+tvp-ads-log.samsungads.com
+atve.tv.apple.com
+server.events.data.microsoft.com
 ```
 
-Add other names as you see them in your own DNS query log or in the proxy's `CONN` lines. Resolution is `files dns`, so local entries take precedence over DNS and the rest of the LAN is left alone.
+Hosts that only showed up as `LEAF_MINTED` or failed client certificate validation are not included. Add other names as you see them in your own DNS query log or in the proxy's `CONN` lines. Resolution is `files dns`, so local entries take precedence over DNS and the rest of the LAN is left alone.
 
 ### 4. Watch the traffic
 
