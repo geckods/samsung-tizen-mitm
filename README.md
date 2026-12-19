@@ -46,7 +46,7 @@ This works for the telemetry upload channel. It is not a global break of the TV'
 ## What you need
 
 - A Samsung Tizen TV that you own, with a **root shell**.
-  The application tier cannot write the trust bundle; we measured that denial. Root or a root-equivalent write primitive is required. Obtaining root is a separate step and is not included here.
+  The application tier cannot write the trust bundle; we measured that denial. Root or a root-equivalent write primitive is required. Obtaining root is a separate step and is not included here; see [`geckods/samsung-tizen-debug-root`](https://github.com/geckods/samsung-tizen-debug-root) for the published root path.
 - A Linux analysis host on the same LAN as the TV, with:
   - Python 3;
   - `cryptography` (`pip install -r proxy/requirements.txt`);
