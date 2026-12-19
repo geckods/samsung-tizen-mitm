@@ -1,0 +1,38 @@
+# OBSERVED OUTPUT — write oracle against the telemetry client's CA trust anchor
+#
+# PROVENANCE: this is the original recorded output from the earlier, fuller oracle.
+# Its control path was the fixed /tmp/certw_ctl.txt. The shipped probe is a minimized
+# reimplementation with a target argument and a randomized control path; it preserves
+# the same zero-byte write check but its output format is shorter. These measurements
+# are historical device output, not regenerated output.
+#
+# Context: fired inside an installed application on the tested device
+# (uid 5001, no developer mode, no root).
+# The only write the probe can issue is write(fd, "", 0) on an O_WRONLY|O_APPEND descriptor: zero bytes.
+# No O_TRUNC, no O_CREAT against an existing target, no unlink, no rename.
+# Every target is sha256'd before and after; a self-control file proves the probe can succeed at all.
+
+uid=5001 euid=5001 gid=100
+--- SELF-CONTROL (must be WRITE_PERMITTED, else the probe is broken) ---
+TRIAL /tmp/certw_ctl.txt access(R)=OK access(W)=OK open(O_WRONLY|O_APPEND)=OK
+ VERDICT WRITE_PERMITTED
+--- TARGETS ---
+TRIAL /opt/data/cert/vdca.pem mode=0644 uid=5001 size=274402
+ access(R)=OK access(W)=DENY
+ open(O_WRONLY|O_APPEND)=FAIL Permission denied
+ sha256 before=f2de08c15bdf9129 after=f2de08c15bdf9129 UNCHANGED
+ VERDICT WRITE_DENIED
+--- CREATE-IN-DIR CONTROL ---
+CREATE /tmp/.certw_ctrl OK (created -> unlinked)
+CREATE /opt/data/cert/.certw_ctrl FAIL errno=13(Permission denied)
+
+# Reading of the same file, for the bundle's identity and the shape of its protection:
+# mode=0644 uid=5001 size=274402, on /opt mounted rw,noatime,dncs
+# chsmack on the bundle reports no per-file label (access="_")
+# the deployed policy holds 2,126 rules, all label-to-label, with no path rule for /opt/data
+#
+# Reversion and non-destructiveness: the bundle's sha256 was identical before and after the run,
+# and no probe file remained behind.
+
+# This repository includes only the app-tier write-oracle portion of the original device
+# output. The separate privileged test and its device-state observations are not included.

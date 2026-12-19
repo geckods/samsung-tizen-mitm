@@ -1,0 +1,5 @@
+# Hostnames to steer at the proxy. One per line; comments and blank lines are ignored.
+# These are the two telemetry endpoints used in the recorded run. Add any other
+# hostname you see the TV contacting in your own DNS query log or proxy log.
+lcprd1.samsungcloudsolution.net
+fc.samsungcloud.tv
